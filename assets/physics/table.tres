@@ -1,0 +1,6 @@
+[gd_resource type="PhysicsMaterial" format=3]
+
+[resource]
+resource_name = "Table"
+friction = 0.3
+bounce = 0.3

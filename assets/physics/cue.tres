@@ -1,0 +1,6 @@
+[gd_resource type="PhysicsMaterial" format=3]
+
+[resource]
+resource_name = "Cue"
+friction = 0.7
+bounce = 0.3
