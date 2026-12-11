@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ball.gd" id="1_script"]
+[ext_resource type="PhysicsMaterial" path="res://assets/physics/ball.tres" id="2_mat"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 0.029
+
+[node name="Ball" type="RigidBody3D" groups=["balls"]]
+mass = 0.165
+physics_material_override = ExtResource("2_mat")
+continuous_cd = true
+linear_damp = 0.3
+angular_damp = 0.5
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_ball")

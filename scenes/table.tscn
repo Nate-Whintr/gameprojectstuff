@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pooltable.blend" id="1_model"]
+[ext_resource type="PhysicsMaterial" path="res://assets/physics/table.tres" id="2_mat"]
+[ext_resource type="Shape3D" path="res://assets/physics/table_shape.tres" id="3_shape"]
+[ext_resource type="Script" path="res://scripts/pocket.gd" id="4_pocket"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pocket"]
+height = 0.1
+radius = 0.07
+
+[node name="Table" type="RigidBody3D" groups=["table"]]
+physics_material_override = ExtResource("2_mat")
+freeze = true
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("3_shape")
+
+[node name="PocketCornerLeftFoot" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.597, 0, -1.233)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketCornerLeftFoot"]
+shape = SubResource("CylinderShape3D_pocket")
+
+[node name="PocketSideLeft" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.597, 0, 0.0)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketSideLeft"]
+shape = SubResource("CylinderShape3D_pocket")
+
+[node name="PocketCornerLeftHead" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.597, 0, 1.233)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketCornerLeftHead"]
+shape = SubResource("CylinderShape3D_pocket")
+
+[node name="PocketCornerRightFoot" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.606, 0, -1.233)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketCornerRightFoot"]
+shape = SubResource("CylinderShape3D_pocket")
+
+[node name="PocketSideRight" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.606, 0, 0.0)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketSideRight"]
+shape = SubResource("CylinderShape3D_pocket")
+
+[node name="PocketCornerRightHead" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.606, 0, 1.233)
+script = ExtResource("4_pocket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PocketCornerRightHead"]
+shape = SubResource("CylinderShape3D_pocket")

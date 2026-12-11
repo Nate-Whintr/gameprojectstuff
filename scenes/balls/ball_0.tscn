@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/balls/ball.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/models/Qball.blend" id="2_model"]
+
+[node name="CueBall" groups=["cue_ball"] instance=ExtResource("1_base")]
+number = 0
+collision_layer = 3
+collision_mask = 5
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/balls/ball.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/models/sixball.blend" id="2_model"]
+
+[node name="Ball6" instance=ExtResource("1_base")]
+number = 6
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
