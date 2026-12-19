@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c3cbaf6lf28fw"]
+
+[ext_resource type="Script" uid="uid://blmm0xpysa80x" path="res://Scripts/player_script.gd" id="1_3smsa"]
+[ext_resource type="Texture2D" uid="uid://bw1s1atgnsfhi" path="res://Sprites/Player/frame0000.png" id="2_8erm5"]
+[ext_resource type="Texture2D" uid="uid://3yahf0snwq13" path="res://Sprites/Player/frame0001.png" id="3_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://t37dse4ilbxs" path="res://Sprites/Player/frame0002.png" id="4_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://cggquovaobtaj" path="res://Sprites/Player/frame0003.png" id="5_gymyn"]
+[ext_resource type="Texture2D" uid="uid://c8i5lte8fto0p" path="res://Sprites/Player/frame0004.png" id="6_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://duysn7nw7wu0m" path="res://Sprites/Player/frame0005.png" id="7_ukyrk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_45ngr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_45ngr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8erm5")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8erm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f1ek2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tx1dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gymyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pu2lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ukyrk")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 10.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=184041568]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=938827067]
+script = ExtResource("1_3smsa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=272663998]
+shape = SubResource("RectangleShape2D_45ngr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=304074046]
+sprite_frames = SubResource("SpriteFrames_45ngr")
+animation = &"Walk"
+frame_progress = 0.44516137
